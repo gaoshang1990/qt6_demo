@@ -33,6 +33,9 @@
             "type": "shell",
             "command": "${workspaceFolder}/script/build_win32.bat",
             "group": "build",
+            "dependsOn": [
+                "make version"
+            ],
             "problemMatcher": "$msCompile"
         },
         {
