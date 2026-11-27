@@ -11,7 +11,7 @@
 
 int main(int argc, char* argv[])
 {
-    // slog_init(1, nullptr, nullptr);
+    slog_init(M_INFO, nullptr, nullptr);
     print_app_info("QT6 demo", APP_VERSION, __DATE__, __TIME__);
 
     QGuiApplication app(argc, argv);

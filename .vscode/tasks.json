@@ -3,7 +3,8 @@
     "manual": "https://code.visualstudio.com/docs/editor/tasks",
     "tasks": [
         {
-            "label": "make_version",
+            "label": "make version",
+            "detail": "Generate src/app/version.h from the Git commit count and commit hash.",
             "type": "shell",
             "command": "${workspaceFolder}/script/make_version.bat",
             "args": [
@@ -12,49 +13,45 @@
             "group": "build"
         },
         {
-            "label": "cmake_win32",
+            "label": "cmake win32",
+            "detail": "Configure the project for Visual Studio 2022 x64 using Qt 6.8.0 and vcpkg.",
             "type": "shell",
-            "command": "cmake",
-            "args": [
-                "--preset win32"
-            ],
+            "command": "${workspaceFolder}/script/cmake_win32.bat",
             "group": "build",
         },
         {
-            "label": "build_win32d",
+            "label": "build win32d",
+            "detail": "Build the Win32 project in Debug configuration.",
             "type": "shell",
-            "command": "cmake",
-            "args": [
-                "--build",
-                "--preset win32-debug"
-            ],
+            "command": "${workspaceFolder}/script/build_win32d.bat",
             "group": "build",
             "problemMatcher": "$msCompile"
         },
         {
-            "label": "build_win32",
+            "label": "build win32",
+            "detail": "Build the Win32 project in Release configuration.",
             "type": "shell",
-            "command": "cmake",
-            "args": [
-                "--build",
-                "--preset win32-release"
-            ],
+            "command": "${workspaceFolder}/script/build_win32.bat",
             "group": "build",
             "problemMatcher": "$msCompile"
         },
         {
-            "label": "cmake_android",
+            "label": "cmake mingwd",
+            "detail": "Configure the MinGW project for Debug builds using Qt 6.8.0 and vcpkg.",
             "type": "shell",
-            "command": [
-                "cmake"
-            ],
-            "args": [
-                "--preset android"
-            ],
-            "group": "build",
+            "command": "${workspaceFolder}/script/cmake_mingwd.bat",
+            "group": "build"
         },
         {
-            "label": "build_mingw",
+            "label": "cmake mingw",
+            "detail": "Configure the MinGW project for Release builds using Qt 6.8.0 and vcpkg.",
+            "type": "shell",
+            "command": "${workspaceFolder}/script/cmake_mingw.bat",
+            "group": "build"
+        },
+        {
+            "label": "build mingw",
+            "detail": "Build the configured MinGW project with mingw32-make.",
             "type": "process",
             "options": {
                 "cwd": "${workspaceFolder}/build/mingw"
@@ -65,6 +62,7 @@
         },
         {
             "label": "mkdir",
+            "detail": "Create the build, Android, Win32, and MinGW output directories.",
             "type": "shell",
             "command": "mkdir",
             "args": [
@@ -75,28 +73,23 @@
         },
         {
             "label": "clean",
+            "detail": "Remove temporary build artifacts, including object files, dependency files, build logs, database files, and CMake project files.",
             "type": "shell",
             "command": "${workspaceFolder}/script/clean.bat",
             "group": "build"
         },
         {
-            "label": "deployqt_win32",
+            "label": "deployqt win32",
+            "detail": "Deploy Qt runtime dependencies to Release executables with windeployqt.",
             "type": "shell",
-            "command": "powershell",
-            "args": [
-                "-Command",
-                "$exeFiles = Get-ChildItem -Path '${workspaceFolder}/build/win32/Release' -Filter '*.exe'; if ($exeFiles.Count -gt 0) { $exeFiles | ForEach-Object { Write-Host \"Deploying: $($_.Name)\"; & 'C:/Qt/6.8.0/msvc2022_64/bin/windeployqt.exe' --qmldir '${workspaceFolder}/res/qml' $_.FullName --release } } else { Write-Host 'No exe files found in Release directory' }"
-            ],
+            "command": "${workspaceFolder}/script/dployqt_win32.bat",
             "group": "build"
         },
         {
-            "label": "deployqt_win32d",
+            "label": "deployqt win32d",
+            "detail": "Deploy Qt runtime dependencies to Debug executables with windeployqt.",
             "type": "shell",
-            "command": "powershell",
-            "args": [
-                "-Command",
-                "$exeFiles = Get-ChildItem -Path '${workspaceFolder}/build/win32/Debug' -Filter '*.exe'; if ($exeFiles.Count -gt 0) { $exeFiles | ForEach-Object { Write-Host \"Deploying: $($_.Name)\"; & 'C:/Qt/6.8.0/msvc2022_64/bin/windeployqt.exe' --qmldir '${workspaceFolder}/res/qml' $_.FullName --debug } } else { Write-Host 'No exe files found in Debug directory' }"
-            ],
+            "command": "${workspaceFolder}/script/dployqt_win32d.bat",
             "group": "build"
         }
     ]

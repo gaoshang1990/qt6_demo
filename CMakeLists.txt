@@ -35,7 +35,7 @@ if (MSVC)
 
     add_compile_options(/utf-8)
     set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL")
-    set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -NODEFAULTLIB:MSVCRT -SAFESEH:NO")
+    set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -SAFESEH:NO")
 else ()
     recurse_auto_sources(user_files_lib "*.so" "src/" RELATIVE)
     recurse_auto_sources(user_files_lib "*.a"  "src/" RELATIVE)
@@ -62,7 +62,6 @@ qt_add_executable(${PROJECT_NAME}
 if (MSVC)
     target_link_options(${PROJECT_NAME} PRIVATE
         "$<$<CONFIG:Debug>:/SUBSYSTEM:CONSOLE>"
-        "$<$<NOT:$<CONFIG:Debug>>:/SUBSYSTEM:WINDOWS>"
         "$<$<NOT:$<CONFIG:Debug>>:/ENTRY:mainCRTStartup>"
     )
 endif ()

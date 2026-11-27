@@ -27,8 +27,17 @@ extern "C" {
 
 
 /**
- * @brief   return a random nuber: [min, max)
+ * @brief   return a random number in [min, max)
  * @note    If min >= max, returns min directly to avoid crash
+ * @note    Values are produced by rand(), so only [min, min(min + RAND_MAX,
+ *          max - 1)] is reachable: a range wider than RAND_MAX + 1 is never
+ *          fully covered, e.g. util_rand(0, 100000) tops out at 32767 on
+ *          Windows. RAND_MAX is implementation defined (32767 on MSVC /
+ *          MinGW, 2147483647 on glibc), so the returned values may not span
+ *          the whole int range. Keep max - min <= RAND_MAX + 1 for full
+ *          coverage.
+ * @note    The modulo reduction also gives a slight bias unless (max - min)
+ *          divides RAND_MAX + 1.
  */
 int util_rand(int min, int max);
 

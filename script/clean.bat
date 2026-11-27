@@ -1,12 +1,15 @@
 @echo off
-echo Cleaning temporary files, please wait...
+echo Cleaning up temporary files, please wait...
 
-rmdir /s /q .\build\android\
-rmdir /s /q .\build\mingw\
-rmdir /s /q .\build\win32\
-mkdir .\build\android\
-mkdir .\build\mingw\
-mkdir .\build\win32\
+del /f /s /q .\*.d
+del /f /s /q .\*.obj
+del /f /s /q .\*.o
+del /f /s /q .\*.tlog
+del /f /s /q .\*.VC.db
+del /f /s /q .\*.vcxproj
+del /f /s /q .\*.vcxproj.filters
+del /f /s /q .\*.sln
+del /f /s /q .\*CMakeCache.txt
 
-echo Cleanup completed!
+echo Clean up completed!
 @REM echo. & pause
