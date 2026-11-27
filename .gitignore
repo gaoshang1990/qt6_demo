@@ -5,3 +5,5 @@ CMakeLists.txt.user
 build/
 
 src/app/version.h
+
+*.lib
