@@ -64,6 +64,29 @@
             "dependsOn": [],
         },
         {
+            "label": "cmake android",
+            "detail": "Configure the Android arm64-v8a project with Qt 6.8.0 and NDK r26b (Ninja, Debug).",
+            "type": "shell",
+            "command": "${workspaceFolder}/script/cmake_android.bat",
+            "group": "build"
+        },
+        {
+            "label": "build android",
+            "detail": "Build the debug APK at build/android/android-build/qt6_demo.apk.",
+            "type": "shell",
+            "command": "${workspaceFolder}/script/build_android.bat",
+            "group": "build",
+            "problemMatcher": []
+        },
+        {
+            "label": "install android",
+            "detail": "Install the debug APK on the connected device with adb install -r.",
+            "type": "shell",
+            "command": "${workspaceFolder}/script/install_android.bat",
+            "group": "build",
+            "problemMatcher": []
+        },
+        {
             "label": "mkdir",
             "detail": "Create the build, Android, Win32, and MinGW output directories.",
             "type": "shell",
