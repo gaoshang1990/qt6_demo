@@ -87,10 +87,10 @@
             "problemMatcher": []
         },
         {
-            "label": "clean",
+            "label": "build clean",
             "detail": "Remove temporary build artifacts, including object files, dependency files, build logs, database files, and CMake project files.",
             "type": "shell",
-            "command": "${workspaceFolder}/script/clean.bat",
+            "command": "${workspaceFolder}/script/build_clean.bat",
             "group": "build"
         },
         {

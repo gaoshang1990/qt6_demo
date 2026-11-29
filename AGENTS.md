@@ -13,7 +13,7 @@
 ```text
 cmake/          构建辅助模块（utils_cmake.cmake、utils_git.cmake、version.h 模板、交叉编译工具链）
 res/            qrc / qml / js 资源
-script/         make_version.bat、clean.bat
+script/         make_version.bat、build_clean.bat
 src/app/        应用入口 main.cpp；version.h 为构建时生成，勿手改
 src/lib/utils/  预编译库与头文件
 build/          构建输出目录（已 gitignore）
@@ -37,7 +37,7 @@ cmake --build --preset win32-release  # Release 构建（任务: build_win32）
 ```
 
 - 部署 Qt 运行时：VSCode 任务 `deployqt_win32` / `deployqt_win32d`（windeployqt）。
-- 清理构建目录：任务 `clean`（`script/clean.bat`），仅清理 `build/` 下的 win32/mingw/android。
+- 清理构建产物：任务 `build clean`（`script/build_clean.bat`），递归清理临时构建文件。
 - 调试：`.vscode/launch.json` 运行 `build/win32/Debug/qt6_demo.exe`，已配置 Qt bin 到 PATH。
 - MSVC 下 Debug 使用控制台子系统（便于查看日志），Release 使用窗口子系统；编译选项包含 `/utf-8` 与 DLL 运行时。
 
