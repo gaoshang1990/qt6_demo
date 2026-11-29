@@ -87,17 +87,6 @@
             "problemMatcher": []
         },
         {
-            "label": "mkdir",
-            "detail": "Create the build, Android, Win32, and MinGW output directories.",
-            "type": "shell",
-            "command": "mkdir",
-            "args": [
-                "-p",
-                "${workspaceFolder}/build,${workspaceFolder}/build/android,${workspaceFolder}/build/win32,${workspaceFolder}/build/mingw"
-            ],
-            "group": "build"
-        },
-        {
             "label": "clean",
             "detail": "Remove temporary build artifacts, including object files, dependency files, build logs, database files, and CMake project files.",
             "type": "shell",
