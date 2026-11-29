@@ -16,14 +16,14 @@
             "label": "cmake win32",
             "detail": "Configure the project for Visual Studio 2022 x64 using Qt 6.8.0 and vcpkg.",
             "type": "shell",
-            "command": "${workspaceFolder}/script/cmake_win32.bat",
+            "command": "${workspaceFolder}/script/win32_cmake.bat",
             "group": "build",
         },
         {
             "label": "build win32d",
             "detail": "Build the Win32 project in Debug configuration.",
             "type": "shell",
-            "command": "${workspaceFolder}/script/build_win32d.bat",
+            "command": "${workspaceFolder}/script/win32_build_d.bat",
             "group": "build",
             "problemMatcher": "$msCompile"
         },
@@ -31,7 +31,7 @@
             "label": "build win32",
             "detail": "Build the Win32 project in Release configuration.",
             "type": "shell",
-            "command": "${workspaceFolder}/script/build_win32.bat",
+            "command": "${workspaceFolder}/script/win32_build.bat",
             "group": "build",
             "dependsOn": [
                 "make version"
@@ -42,14 +42,14 @@
             "label": "cmake mingwd",
             "detail": "Configure the MinGW project for Debug builds using Qt 6.8.0 and vcpkg.",
             "type": "shell",
-            "command": "${workspaceFolder}/script/cmake_mingwd.bat",
+            "command": "${workspaceFolder}/script/mingw_cmake_d.bat",
             "group": "build"
         },
         {
             "label": "cmake mingw",
             "detail": "Configure the MinGW project for Release builds using Qt 6.8.0 and vcpkg.",
             "type": "shell",
-            "command": "${workspaceFolder}/script/cmake_mingw.bat",
+            "command": "${workspaceFolder}/script/mingw_cmake.bat",
             "group": "build"
         },
         {
@@ -67,14 +67,14 @@
             "label": "cmake android",
             "detail": "Configure the Android arm64-v8a project with Qt 6.8.0 and NDK r26b (Ninja, Debug).",
             "type": "shell",
-            "command": "${workspaceFolder}/script/cmake_android.bat",
+            "command": "${workspaceFolder}/script/android_cmake.bat",
             "group": "build"
         },
         {
             "label": "build android",
             "detail": "Build the debug APK at build/android/android-build/qt6_demo.apk.",
             "type": "shell",
-            "command": "${workspaceFolder}/script/build_android.bat",
+            "command": "${workspaceFolder}/script/android_build.bat",
             "group": "build",
             "problemMatcher": []
         },
@@ -82,7 +82,7 @@
             "label": "install android",
             "detail": "Install the debug APK on the connected device with adb install -r.",
             "type": "shell",
-            "command": "${workspaceFolder}/script/install_android.bat",
+            "command": "${workspaceFolder}/script/android_install.bat",
             "group": "build",
             "problemMatcher": []
         },
@@ -108,14 +108,14 @@
             "label": "deployqt win32",
             "detail": "Deploy Qt runtime dependencies to Release executables with windeployqt.",
             "type": "shell",
-            "command": "${workspaceFolder}/script/dployqt_win32.bat",
+            "command": "${workspaceFolder}/script/win32_deploy.bat",
             "group": "build"
         },
         {
             "label": "deployqt win32d",
             "detail": "Deploy Qt runtime dependencies to Debug executables with windeployqt.",
             "type": "shell",
-            "command": "${workspaceFolder}/script/dployqt_win32d.bat",
+            "command": "${workspaceFolder}/script/win32_deploy_d.bat",
             "group": "build"
         }
     ]

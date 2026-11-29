@@ -17,7 +17,7 @@ if not exist "%CACHE%" (
     exit /b 1
 )
 
-rem The cache must belong to this repo and must come from cmake_android.bat
+rem The cache must belong to this repo and must come from android_cmake.bat
 rem (Ninja + Debug). Whole lines are compared with PowerShell: findstr does
 rem substring matching and reads the UTF-8 cache with the OEM code page.
 rem The comparison is per line but case insensitive, like Windows paths.
@@ -26,7 +26,7 @@ rem a repository path holding a quote would break out of the PowerShell
 rem string and let the guard pass by accident.
 set "REPO_FWD=%CD:\=/%"
 set "CACHE_FILE=%CD%\build\android\CMakeCache.txt"
-rem Must match cmake_android.bat (same two paths there). A cache built with
+rem Must match android_cmake.bat (same two paths there). A cache built with
 rem another NDK or another generator keeps absolute tool paths that cmake
 rem will not refresh, so it is rejected here. Change both scripts together.
 set "NDK_ROOT=D:\env\Android\SDK\ndk\26.1.10909125"
