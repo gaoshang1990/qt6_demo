@@ -7,7 +7,6 @@ if errorlevel 1 (
     exit /b 1
 )
 
-set "APK=build\android\android-build\qt6_demo.apk"
 set "CACHE=build\android\CMakeCache.txt"
 
 if not exist "%CACHE%" (
@@ -39,19 +38,12 @@ if errorlevel 1 (
     exit /b 1
 )
 
-cmake --build build\android --target qt6_demo_make_apk
+cmake --build build\android --target apk
 if errorlevel 1 (
     echo [android] Build failed.
     popd
     exit /b 1
 )
 
-if not exist "%APK%" (
-    echo [android] APK not found: "%APK%"
-    popd
-    exit /b 1
-)
-
-for %%I in ("%APK%") do echo [android] APK: %CD%\%APK% (%%~zI bytes)
 popd
 endlocal
